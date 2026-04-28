@@ -1,0 +1,35 @@
+﻿@page "/register/{EventId:int}"
+@using AppBlazor.Services
+
+@inject UserSessionService Session
+@rendermode InteractiveServer
+
+<h3>Registro</h3>
+
+<EditForm Model="registro" OnValidSubmit="Registrar">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <InputText class="form-control mb-2" @bind-Value="registro.Nombre" placeholder="Nombre" />
+    <ValidationMessage For="@(() => registro.Nombre)" />
+
+    <InputText class="form-control mb-2" @bind-Value="registro.Correo" placeholder="Correo" />
+    <ValidationMessage For="@(() => registro.Correo)" />
+
+    <button type="submit" class="btn btn-primary">
+        Registrarse
+    </button>
+</EditForm>
+
+@code {
+    [Parameter] public int EventId { get; set; }
+
+    RegistroModel registro = new();
+
+    void Registrar()
+    {
+        Session.NombreUsuario = registro.Nombre;
+        Session.Correo = registro.Correo;
+        Session.RegistrarEvento(EventId);
+    }
+}

@@ -1,0 +1,24 @@
+﻿@page "/profile"
+@using AppBlazor.Services
+@inject UserSessionService Session
+
+<h3>Mi Perfil</h3>
+
+<p><strong>Nombre:</strong> @Session.NombreUsuario</p>
+<p><strong>Correo:</strong> @Session.Correo</p>
+
+<h4>Eventos Registrados</h4>
+
+@if (!Session.EventosRegistrados.Any())
+{
+    <p>No hay registros</p>
+}
+else
+{
+    <ul>
+        @foreach (var id in Session.EventosRegistrados)
+        {
+            <li>Evento ID: @id</li>
+        }
+    </ul>
+}

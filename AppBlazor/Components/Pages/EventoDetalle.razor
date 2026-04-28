@@ -1,0 +1,48 @@
+﻿@page "/event/{Id:int}"
+@rendermode InteractiveServer
+@inject NavigationManager NavManager
+@using AppBlazor.Models
+
+@if (EventoActual == null)
+{
+    <p class="text-danger">Evento no encontrado</p>
+}
+else
+{
+    <h3>@EventoActual.Nombre</h3>
+    <p>@EventoActual.Fecha</p>
+    <p>@EventoActual.Ubicacion</p>
+
+    <button class="btn btn-success" @onclick="IrARegistro">
+        Registrarse
+    </button>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    Event EventoActual;
+
+    protected override void OnInitialized()
+    {
+        // Simulación
+        if (Id <= 0)
+        {
+            NavManager.NavigateTo("/error");
+            return;
+        }
+
+        EventoActual = new Event
+        {
+            Id = Id,
+            Nombre = "Evento Demo",
+            Fecha = DateTime.Now,
+            Ubicacion = "CDMX"
+        };
+    }
+
+    void IrARegistro()
+    {
+        NavManager.NavigateTo($"/register/{Id}");
+    }
+}

@@ -1,0 +1,28 @@
+﻿@page "/events"
+@rendermode InteractiveServer
+@using AppBlazor.Models
+
+<h3>Eventos</h3>
+
+<Virtualize Items="ListEvents" Context="evento">
+    <TarjetaEvento @key="evento.Id" EventoItem="evento" />
+</Virtualize>
+
+@code {
+    List<Event> ListEvents = new();
+
+    protected override void OnInitialized()
+    {
+        // Simulación de gran volumen
+        for (int i = 1; i <= 1000; i++)
+        {
+            ListEvents.Add(new Event
+            {
+                Id = i,
+                Nombre = $"Evento {i}",
+                Fecha = DateTime.Now.AddDays(i),
+                Ubicacion = "CDMX"
+            });
+        }
+    }
+}

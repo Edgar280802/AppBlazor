@@ -1,0 +1,37 @@
+﻿@rendermode InteractiveServer
+@using AppBlazor.Models
+
+@if (EventoItem == null)
+{
+    <p class="text-danger">Evento inválido</p>
+}
+else
+{
+    <div class="card m-3 p-3 shadow-sm" style="width: 18rem;">
+        <div class="card-body">
+            <h5>@EventoItem.Nombre</h5>
+            <p><strong>Fecha:</strong> @EventoItem.Fecha.ToShortDateString()</p>
+            <p><strong>Ubicación:</strong> @EventoItem.Ubicacion</p>
+
+            <button class="btn btn-primary" @onclick="IrADetalle">
+                Ver Detalles
+            </button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Event EventoItem { get; set; }
+
+    [Inject]
+    NavigationManager NavManager { get; set; }
+
+    void IrADetalle()
+    {
+        if (EventoItem?.Id > 0)
+        {
+            NavManager.NavigateTo($"/event/{EventoItem.Id}");
+        }
+    }
+}
